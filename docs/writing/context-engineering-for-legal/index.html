@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context engineering for legal — YC / yuch85</title>
+<meta name="description" content="Why AI contract review is really a context-management problem — attention dilution, stateless models, parsing contracts, and writing tracked changes back into .docx.">
+<style>
+:root{--bg:#070907;--panel:#0b0f0b;--line:#263126;--ink:#c9d1c5;--muted:#8a958a;--green:#7ee787;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.crumb,.meta,footer,.nav,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;margin-bottom:26px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+nav.top a{color:var(--ink);text-decoration:none}nav.top a:hover{color:var(--green)}nav.top .home{color:var(--green);font-weight:700}
+.crumb{color:var(--muted);margin-bottom:36px}.crumb .p{color:var(--green)}
+.crumb a,footer a,.nav a{color:var(--green);text-decoration:none}.crumb a:hover,footer a:hover,.nav a:hover{text-decoration:underline}
+h1{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;line-height:1.3;color:#eef6e6;margin:0 0 14px;font-weight:700}
+h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;line-height:1.4;color:var(--amber);margin:44px 0 14px}
+h2::before{content:'## ';color:var(--green)}
+.meta{color:var(--muted);margin-bottom:30px}.meta .tag{color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:3px}
+p{margin:0 0 22px}a{color:var(--green)}
+figure{margin:30px 0}figure img{width:100%;height:auto;max-height:900px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.caption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center}
+ul{margin:0 0 22px;padding-left:26px}li{margin-bottom:12px}ul.plain{list-style:none;padding-left:4px}
+.note{border-left:3px solid var(--amber);padding:4px 0 4px 16px;color:var(--muted);font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:52px;padding-top:20px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;color:var(--muted);line-height:2}
+.card{display:block;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:20px 22px;margin:0 0 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--green)}
+.card h2{margin:6px 0 8px;color:#eef6e6;font-size:20px}.card h2::before{content:''}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.card .meta{margin:0}
+.lede{color:var(--muted);font-size:19px}
+@media(max-width:560px){h1{font-size:26px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="home" href="/">~/yuch</a><a href="/legal-infra/">legal-infra/</a><a href="/alice/">alice/</a><a href="/podcasts/">podcasts/</a><a href="/local-ai/">local-ai/</a><a href="/writing/">writing/</a><a href="/river/">river/</a><a href="/about/">about/</a></nav>
+<div class="crumb"><span class="p">$</span> cd <a href="../../">~/yuch</a>/<a href="../">writing</a>/context-engineering-for-legal</div>
+<h1>Context engineering for legal</h1>
+<div class="meta">Yu Chou Teo · <time datetime="2026-03-14">14 Mar 2026</time> · 2,479 words · ~12 min read</div>
+<p>This is an edited version of a post I previously wrote with Claude. Usual caveats: all views mine and not those of the organizations I belong or used to belong to.</p>
+<h2>How AI contract playbooks work</h2>
+<p>You've seen the demos. Upload a contract, point the AI at your playbook, it tells you what's wrong. Maybe it redlines the document too. Clean, fast, impressive.</p>
+<p>What you probably haven't seen is an honest explanation of what's happening underneath. Most of what's out there is vendor marketing or academic papers. This is neither. I want to walk through the engineering problem that every AI contract review tool has to solve, the constraints it works under, and why some designs produce better results than others.</p>
+<p>If you're evaluating these tools, building a business case for one, or just tired of nodding along in demos without really understanding what you're buying, this should help.</p>
+<h2>The constraint that shapes everything</h2>
+<p>Every AI contract review tool is built around one limitation: the context window.</p>
+<p>A context window is the amount of text an AI model can "see" at one time. Think of it as a desk. Whatever's on the desk, the AI can read and reason about. Whatever's not on the desk doesn't exist.</p>
+<p>Modern models advertise context windows of 128,000 or 200,000 tokens. A token is roughly three-quarters of a word, so 200,000 tokens is about 150,000 words, or 300-400 pages. Some models now claim 1 million tokens or more. North of 700,000 words. You could fit several novels in there. More than enough for any contract and playbook, right?</p>
+<p>No.</p>
+<h2>200,000 tokens of attention is not 200,000 tokens of comprehension</h2>
+<p>Here's the part the marketing leaves out. A model can technically accept 200,000 tokens of input. Or a million. But its ability to pay equal attention to all that text degrades as you stuff more in. Researchers call this "attention dilution. "</p>
+<p>The analogy is reading. Give someone a 10-page memo and quiz them. They'll do well. Give them a 350-page document and quiz them the same way. They'll remember the beginning. They'll remember the end, because it was recent. The middle? Hazy. Now imagine handing them three novels and asking about a specific paragraph in chapter 14 of the second one.</p>
+<p>AI models behave the same way. Research consistently shows that models perform best on material near the start and end of their context window, with a degraded zone in the middle. Sometimes called the "lost in the middle" problem. A 1-million-token context window doesn't fix this. It just makes the middle bigger. You can fit more text in, but the model's ability to attend to any given part doesn't scale at the same rate. Bigger desk, same pair of eyes.</p>
+<p>So the effective window of strong recall is much smaller than what's advertised. How much smaller depends on the model and the task, and newer models are improving. But the principle holds: the more you stuff in, the less reliably the model attends to any given part. Even with the best current models, I wouldn't bet on perfect recall across 300 pages of dense legal text. Let alone 1,500.</p>
+<p>A serious commercial contract runs 60-100 pages. A thorough playbook might be another 30-50. Together, they push well past the point where you can trust the model to catch everything, even if the text technically fits.</p>
+<h2>LLMs have no memory</h2>
+<p>There's a second limitation that's easy to miss if you've only used ChatGPT casually.</p>
+<p>Large language models don't remember anything between calls. Each time you send the model a request, it starts fresh. No recollection of what you asked five seconds ago unless you explicitly include that prior exchange in the new request.</p>
+<p>If you use ChatGPT or Claude and it seems to "remember" your earlier messages, that's because the application is quietly re-sending your entire conversation history each time. The model itself has no persistent memory. It reads the whole conversation from scratch every single time.</p>
+<p>For contract review, this creates a specific problem. If you ask the model to review clause 47, it doesn't inherently "know" what was in clauses 1 through 46 unless you include them. And if your playbook says "the limitation of liability clause must be consistent with the indemnity clause," the model can't check that unless both clauses are in front of it at the same time.</p>
+<p>Everything the model needs to know must be on the desk for that specific call. Nothing carries over.</p>
+<h2>So what's the actual problem?</h2>
+<p>You have a playbook (potentially long). You have a contract (potentially long). The AI can only look at a limited amount of text at once with full attention, and it forgets everything between calls.</p>
+<p>Getting reliable review out of this is an engineering problem, not an intelligence problem. The AI is smart enough to compare a clause against a playbook instruction. The hard part is getting the right pieces of text in front of it at the right time, within the constraints of what it can reliably process.</p>
+<p>Every AI contract review tool is solving some version of this. They differ in how.</p>
+<h2>Before any AI gets involved: parsing the document</h2>
+<p>There's a step that sounds mundane but trips up a lot of tools: the system has to break the contract into its component clauses.</p>
+<p>Harder than it sounds. Contracts don't follow a standard format. One agreement numbers its clauses 1, 2, 3. Another uses 1.1, 1.1.1, 1.1.2. A third buries operative provisions inside schedule appendices. Some clauses are a single sentence. Others run for two pages with nested sub-clauses, provisos, and carve-outs.</p>
+<p>The system has to decide: what counts as a "unit" to send to the AI? Too granular and the AI loses the thread of what a clause is actually saying. Too coarse and you're back to stuffing too much into the context window.</p>
+<p>Getting this wrong has downstream consequences. If the parser splits a clause in the wrong place, the AI reviews an incomplete thought. If it merges two separate clauses into one chunk, the AI might miss that one of them has a playbook issue.</p>
+<p>Enterprise tools spend serious engineering effort here. Some use rule-based approaches (looking for numbering patterns, heading styles, indentation). Some use separate AI models trained specifically on document structure. Many use both.</p>
+<h2>The docx problem</h2>
+<p>Most people don't think about this at all: the file format itself.</p>
+<p>Contracts almost always arrive as.docx files. A.docx looks like a neatly formatted Word document to you. Underneath, it's a zip archive containing XML files. And the structure of that XML often bears little resemblance to what you see on screen. A paragraph that looks like a single clause to your eyes might be split across multiple XML nodes for reasons that have nothing to do with legal structure and everything to do with formatting history, tracked changes, or how Word happened to serialise the content.</p>
+<p>The specification that governs.docx files is called OOXML. It runs to about 6,000 pages. Not a typo. Six thousand pages of specification for a document format. And Microsoft's own implementation doesn't fully conform to the standardised version, so the actual behaviour of a Word document in practice can differ from what the spec says.</p>
+<p>This matters because the AI never sees the.docx file directly. It works with text. Someone (or something) has to extract the text from the XML, figure out the structure, and present it to the AI in a way that preserves the logical structure of the contract. That extraction step is where things go wrong more often than people realise.</p>
+<h2>Writing changes back</h2>
+<p>Parsing the document is only half the challenge. Once the AI has flagged issues and suggested amendments, those changes need to go back into the.docx file. This is where things get really hard.</p>
+<p>The AI thinks in text. It can tell you "this indemnity clause should say X instead of Y." But to produce a redlined Word document with tracked changes, the system needs to find the exact location in the underlying XML, modify the right nodes, insert tracked-change markup in the correct format, and do all of this without breaking the rest of the document's formatting, styles, numbering, or cross-references.</p>
+<p>This requires what engineers call an intermediate representation, or IR. The system builds an internal model of the document that it can both read from and write to. Building a good IR for.docx files is hard engineering. Get it wrong and you get documents that look corrupted in Word, tracked changes that don't display properly, or formatting that subtly shifts in ways that make lawyers nervous.</p>
+<p>I've been experimenting with tools like SuperDoc (an open-source document editing library)</p>
+<p>that work with.docx natively rather than converting to HTML and back. The difference matters: you can open a contract, let an AI apply changes programmatically, and get a redlined.docx with proper tracked changes out the other end, without mangling the underlying structure. It runs headless, so an AI agent can use it as part of an automated pipeline.</p>
+<p>I mention this not to promote any particular tool, but because most discussions about AI contract review skip this layer entirely. The gap between "the AI identified an issue" and "here's a properly redlined Word document you can send to the counterparty" is wider than it looks. And the quality of engineering at this layer directly affects whether the output is something a lawyer can actually use or just a nice demo.</p>
+<h2>What tools do</h2>
+<p>So you've got a parsed contract on one side and a playbook on the other. The question is how to get the right pieces in front of the AI without overloading it. There's a spectrum of approaches, and in practice most serious tools use some combination.</p>
+<p>The simplest option is brute force. Stuff the entire playbook and the entire contract into the context window and ask the model to review it all at once. If your playbook is 5 pages and your contract is 15, this can work. The combined text sits comfortably within the reliable attention zone. One call, done.</p>
+<p>In practice, this almost never works for real commercial contracts with real playbooks. The documents are too long. You end up in the "lost in the middle" zone, and the model starts missing things. It might catch issues in the first few clauses and the last few, but quietly skip problems in the middle. If someone tells you their tool "just sends the whole document to the AI," that's the problem.</p>
+<p>The next step up is to walk through the contract one clause at a time, carrying the full playbook along for each call. Each call looks like: here is the full playbook, here is clause 7 of the contract. Does this clause comply? If not, flag the issue and suggest amendments. If the clause isn't relevant to any playbook item, skip it. Do this for every clause, then check at the end: are there playbook items that nothing matched? Those are your missing clauses.</p>
+<p>This is thorough. The model sees the full playbook every time, so it has good context for what to look for. And because it only sees one clause at a time, attention dilution is minimal. The downside is cost and speed. A 60-page contract with 80 clauses means 80 separate AI calls, each carrying the full playbook. For a single review, manageable. For a team running hundreds of contracts through the system, your API bill starts looking like outside counsel fees.</p>
+<p>When that gets too slow or expensive, or when the playbook itself is too long to fit in the reliable window, you need the system to be smarter about what it compares. Instead of checking every clause against every playbook item, you pre-match: figure out which playbook items are probably relevant to which clauses before sending anything to the main AI model.</p>
+<p>There are a few ways to do this. You can categorise both playbook items and contract clauses by type (indemnity, limitation of liability, termination, confidentiality) and only compare within categories. You can use a smaller AI model called an "embedder" to measure how similar two pieces of text are in meaning, so an indemnity playbook rule gets paired with clauses that talk about indemnity, even if the clause doesn't use that exact word. Or you can do something as simple as counting shared terms between a playbook item and a clause. If your playbook item mentions "indemnify," "hold harmless," and "third party claims," and a contract clause contains all three phrases, there's probably a match worth investigating.</p>
+<p>In practice, a decent system layers these. A fast term-overlap check eliminates obvious non-matches. Semantic similarity ranks what's left. The main AI model only does the actual substantive review on the top matches. Each layer filters more noise, so the expensive calls happen only where they're actually needed.</p>
+<p>For the most complex scenarios, very long playbooks, very long contracts, lots of cross-references and defined terms, some systems go further. Instead of a single AI doing everything, you have an "orchestrator" model that understands the full document at a high level, and multiple smaller "sub-agent" models that handle specific tasks.</p>
+<p>The orchestrator's job is the big picture. It knows the contract's overall structure, where the key definitions are, how clauses cross-reference each other, what the playbook requires at a high level. It breaks the review into tasks and assigns them to sub-agents. Each sub-agent gets a narrow assignment: review clauses 12-15 against playbook items 3 and 7, noting that "Supplier" is defined in clause 1 as [definition] and the indemnity cap is addressed separately in clause 22.</p>
+<p>The orchestrator then collects the outputs, reconciles conflicts, and handles document-level concerns. Did two sub-agents interpret the same defined term differently? Did one flag an issue that's actually resolved by a clause another sub-agent reviewed? The orchestrator catches these.</p>
+<p>If the analogy to a senior lawyer managing junior associates sounds deliberate, it is. The architecture mirrors how large-scale document review already works in practice. Just faster.</p>
+<h2>What to take away from this</h2>
+<p>You don't need to become an engineer to evaluate these tools. But understanding the constraints makes you a sharper buyer and a better user.</p>
+<p>When a vendor tells you their tool "uses the latest AI model with a 200,000-token context window," you now know that context window size alone says very little about review quality. The real question is how the tool manages attention within that window.</p>
+<p>When a demo processes a 5-page NDA flawlessly, you know that's the easy case. The questions worth asking: what happens with a 90-page outsourcing agreement against a 40-page playbook? How does it handle documents that exceed the reliable attention zone? Does it check for missing clauses or only review what's present? How does it manage defined terms that appear in one clause but matter to a dozen others?</p>
+<div class="nav"><a href="../code-is-now-disposable/">← Code is now disposable. Infrastructure isn't.</a><a href="../">all writing</a><a href="../good-day-bad-day/">Good Day, Bad Day →</a></div>
+<footer style="border:0;margin-top:8px;padding-top:0">Originally published on <a href="https://www.linkedin.com/pulse/context-engineering-yu-chou-teo-ywhjc">LinkedIn</a>, 14 Mar 2026.</footer>
+<footer>
+<a href="../../">← home</a> · <a href="https://github.com/yuch85">github.com/yuch85</a> · <a href="https://x.com/Alices_Human">@Alices_Human</a><br>
+YC / yuch85 — eclectic builder.
+</footer>
+</div>
+</body>
+</html>

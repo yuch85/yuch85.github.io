@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical judgment — YC / yuch85</title>
+<meta name="description" content="When anyone can generate code, knowing what to build — and whether a technical claim is substance or BS — becomes the dividing line.">
+<style>
+:root{--bg:#070907;--panel:#0b0f0b;--line:#263126;--ink:#c9d1c5;--muted:#8a958a;--green:#7ee787;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.crumb,.meta,footer,.nav,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;margin-bottom:26px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+nav.top a{color:var(--ink);text-decoration:none}nav.top a:hover{color:var(--green)}nav.top .home{color:var(--green);font-weight:700}
+.crumb{color:var(--muted);margin-bottom:36px}.crumb .p{color:var(--green)}
+.crumb a,footer a,.nav a{color:var(--green);text-decoration:none}.crumb a:hover,footer a:hover,.nav a:hover{text-decoration:underline}
+h1{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;line-height:1.3;color:#eef6e6;margin:0 0 14px;font-weight:700}
+h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;line-height:1.4;color:var(--amber);margin:44px 0 14px}
+h2::before{content:'## ';color:var(--green)}
+.meta{color:var(--muted);margin-bottom:30px}.meta .tag{color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:3px}
+p{margin:0 0 22px}a{color:var(--green)}
+figure{margin:30px 0}figure img{width:100%;height:auto;max-height:900px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.caption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center}
+ul{margin:0 0 22px;padding-left:26px}li{margin-bottom:12px}ul.plain{list-style:none;padding-left:4px}
+.note{border-left:3px solid var(--amber);padding:4px 0 4px 16px;color:var(--muted);font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:52px;padding-top:20px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;color:var(--muted);line-height:2}
+.card{display:block;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:20px 22px;margin:0 0 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--green)}
+.card h2{margin:6px 0 8px;color:#eef6e6;font-size:20px}.card h2::before{content:''}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.card .meta{margin:0}
+.lede{color:var(--muted);font-size:19px}
+@media(max-width:560px){h1{font-size:26px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="home" href="/">~/yuch</a><a href="/legal-infra/">legal-infra/</a><a href="/alice/">alice/</a><a href="/podcasts/">podcasts/</a><a href="/local-ai/">local-ai/</a><a href="/writing/">writing/</a><a href="/river/">river/</a><a href="/about/">about/</a></nav>
+<div class="crumb"><span class="p">$</span> cd <a href="../../">~/yuch</a>/<a href="../">writing</a>/technical-judgment</div>
+<h1>Technical judgment</h1>
+<div class="meta">Yu Chou Teo · <time datetime="2026-01-26">26 Jan 2026</time> · 1,578 words · ~8 min read</div>
+<p>There is a way to develop software today, that doesn't require you to know or learn any programming in the traditional sense. How it works is that you download a coding agent. Then, you just tell it in plain English, what you want to create. And the agent, which is AI-powered, will create all the code for you.</p>
+<p>This new approach has been called, among other things, "vibe coding", a term coined by Andrej Karpathy, co-founder of OpenAI. The idea is that you code based on your "vibes", qwhen you converse with the coding agent in natural language. Apparently even kids are doing it nowadays, they create their own video games and things like that.</p>
+<p>There was or is this movement of encouraging kids to learn things like robotics, coding etc. I was in a mall one day and I walked past a classroom of children learning coding. This was one or two years ago. Today I'm thinking: is this still relevant? Why learn coding when the AI can write everything for you?</p>
+<p>It could be that learning coding is valuable not for learning proramming syntax but rather, because you learn how to solve problems. Or it could be that learning coding is no longer relevant because you just need to learn how to solve problems. Is it a chicken and egg question? I'm not sure.</p>
+<p>Coding assistants, I think, are near but not at Artificial General Intelligence (AGI) level yet (<a href="https://www.ibm.com/think/topics/artificial-general-intelligence">https://www.ibm.com/think/topics/artificial-general-intelligence</a>), which some people define as having ability equal or surpassing people on most or all domains. Some types of programs in narrow specialized fields (like chess) have long surpassed humans, and when the computer is exceedingly better than the best humans in the world in a task, the term is called Artificial Super Intelligence (ASI).</p>
+<p>If the coding agent were at AGI level (not even ASI level), it would be at the level of a real senior software engineer. But AI coding agents and AI in general, have what is called "jagged" intelligence. That is to say, they are very much better than humans in certain things, but very much worse in other things.</p>
+<p>The value of AI, in its present state, thus, is not that it can replace experts completely, but it can help novices reach much higher skill levels. It is like an exoskeleton, that increases your skill in a way that no technology has ever done before. So someone who barely knows any coding, can now create things that would have been impossible before the advent of AI coding agents.</p>
+<h2>Technical Judgment</h2>
+<p>However, there are some less obvious implications. AI reveals who has technical judgment and who doesn't. That's the new dividing line.</p>
+<p>The thing is, that line is not at all obvious. That is not an indictment of the AI literacy of the majority of people, who cannot be expected to be AI or tech wizards, but this leads to two categories of people who may put themselves out to be as such.</p>
+<p>1. The first category of people are more literate than average and who aim to educate others. On the whole, this is fine. They mean to do good. The slight wrinkle is that they may miss out important deeper layers. For example, you can't just be teaching prompt engineering in 2026. You have to start thinking about evals, temperature settings, model choices.</p>
+<p>2. The second category of people are more dangerous. Whether deliberate or not, they come up with plausible sounding things that are plain wrong or misleading (just like a hallucinating AI!).</p>
+<p>When you lack technical judgment, everything looks equally hard - or equally easy. You can't distinguish between:</p>
+<p>(a) A problem that's hard because it requires novel algorithmic thinking</p>
+<p>(b) A problem that just requires knowing the right library exists</p>
+<p>(c) A problem that seems hard but is actually trivial once you understand the domain</p>
+<p>I don't think everyone needs to have the same level of technical judgment. But the people who should have it or put themselves out as having it, should ideally have it. It's a trust issue. If the people who call themselves experts aren't really experts, then how does the average layperson know what to believe?</p>
+<h2>Business Judgment (aka the False Moat of Effort)</h2>
+<p>A technically perfect product is useless if people don't need or use it. An example is modern keyboards (QWERTY keyboards, because of the top row of keys). This layout was deliberately chosen to slow down typing speed because typing too fast caused typewriters to jam. Eventually it became the standard even though it's not the fastest way to type, and even though there are better layouts available.</p>
+<p>People confuse "this took me a long time to build" with "this is valuable." But effort doesn't equal value. The market doesn't care how hard something was to make. It cares whether it solves a real problem people will pay for (or use, if you're going the open source route).</p>
+<p>With AI lowering the barrier to building, we're going to see an explosion of solutions to problems that don't really exist, or exist for such a tiny niche that they're not sustainable.</p>
+<h2>The New Hierarchy</h2>
+<p>So here's how I think about it now:</p>
+<p>1. Business judgment - Are you solving a real problem people care about?</p>
+<p>2. Technical judgment - How hard is it to build? Are you solving it in a sensible way?</p>
+<p>3. Technical execution - Can you actually build it? (This is where AI helps most)</p>
+<p>4. Prompting skills - Can you get the AI to do what you want? (Table stakes)</p>
+<p>Most of the content out there focuses on level 4, maybe touches on level 3. Almost nothing talks seriously about levels 1 and 2.</p>
+<p>But in a world where everyone can build, knowing what to build and whether to build it matters a lot more than how to build it.</p>
+<h2>The N=1 Exception: Personal Productivity Tools</h2>
+<p>There's an important caveat to the above. Some of the most valuable things you can build have a target market of exactly one person: you.</p>
+<h2>When Business Judgment Doesn't Apply</h2>
+<p>Personal productivity tools occupy a special category. If you have a workflow problem that bugs you daily, and you build a tool that saves you 15 minutes every day, that's a genuinely valuable use of your time - even if literally no one else ever uses it.</p>
+<p>Actually, AI coding agents might spark a renaissance in personal automation. In the past, building custom tools for yourself wasn't worth it unless:</p>
+<p>1. You were already a programmer (low opportunity cost)</p>
+<p>2. The time savings were enormous</p>
+<p>3. You'd use it for many years</p>
+<p>Now the barrier to building is so much lower that you can justify creating bespoke solutions for relatively minor annoyances.</p>
+<h2>Where Business Judgment Still Matters (A Little)</h2>
+<p>Even for N=1 tools, there's still a lightweight version of business judgment:</p>
+<p>Time ROI: Is the time saved worth the time invested?</p>
+<p>The "good enough" test: Is there already a solution that's 80% as good and takes 5% of the time to implement? Sometimes the best tool is the boring spreadsheet.</p>
+<p>Scope creep awareness: Personal projects are where scope creep kills you. You start with "I just need to extract these fields" and end up building a full document management system. Know when to stop.</p>
+<h2>The Hard Parts have not gone away</h2>
+<p>The barrier between wanting to build something and actually building it has never been lower. AI coding agents have genuinely changed the game. Someone with no coding knowledge can now create working software that solves real problems. That's remarkable.</p>
+<p>But actually, the hard parts haven't gone away.</p>
+<p>The real skills aren't what we think they are. It's not about prompting - that's table stakes now. It's not even about traditional coding - the AI handles syntax and boilerplate.</p>
+<p>The skills that matter now are judgment:</p>
+<p>Technical judgment - distinguishing real complexity from apparent complexity, detecting genuine moats from false ones, understanding when someone's technical claim is substance versus BS, knowing enough about how things work to recognize when the AI is confidently wrong.</p>
+<p>Business judgment - understanding whether you're solving a real problem or just your problem, knowing why solutions don't already exist, validating before you build, recognizing when effort doesn't equal value.</p>
+<p>And knowing which framework applies. Personal productivity tools where N=1 is fine? Build away. Something you want others to use or pay for? Better ask some hard questions first.</p>
+<p>The democratization is real but incomplete.</p>
+<p>Yes, anyone can generate code now. But building something robust, valuable, and actually used still requires judgment that doesn't come from prompting skills alone.</p>
+<p>AI hasn't eliminated expertise. It's changed where expertise matters - from syntax and implementation to systems thinking, architecture and validation, from technical execution to problem selection and market understanding.</p>
+<p>The exciting part? AI actually helps you develop this judgment faster. The feedback loops are tighter. You can experiment more, fail faster, see what breaks and why. You learn by building in ways that weren't possible before.</p>
+<p>The most important takeaway to me is to build and apply. Try out stuff. Run your own inference servers. Do stuff till it breaks. Can a 14b model can do contract review, RAG, or neither? Without actual hands on experience, you'd be none the wiser when you listen to "experts" pontificate on these things.</p>
+<p class="note">*The views expressed above are my own and not those of the organization(s) I belong or belonged to.</p>
+<div class="nav"><span></span><a href="../">all writing</a><a href="../code-is-now-disposable/">Code is now disposable. Infrastructure isn't. →</a></div>
+<footer style="border:0;margin-top:8px;padding-top:0">Originally published on <a href="https://www.linkedin.com/pulse/technical-judgment-yu-chou-teo-nlkxc">LinkedIn</a>, 26 Jan 2026.</footer>
+<footer>
+<a href="../../">← home</a> · <a href="https://github.com/yuch85">github.com/yuch85</a> · <a href="https://x.com/Alices_Human">@Alices_Human</a><br>
+YC / yuch85 — eclectic builder.
+</footer>
+</div>
+</body>
+</html>

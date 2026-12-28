@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI series — YC / yuch85</title>
+<meta name="description" content="Local AI Parts 1-6 by Yu Chou Teo: LLMs, serving, image, video and audio generation, and an AI music video studio — all on consumer hardware.">
+<style>
+:root{--bg:#070907;--panel:#0b0f0b;--line:#263126;--ink:#c9d1c5;--muted:#8a958a;--green:#7ee787;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.crumb,.meta,footer,.nav,.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;margin-bottom:26px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+nav.top a{color:var(--ink);text-decoration:none}nav.top a:hover{color:var(--green)}nav.top .home{color:var(--green);font-weight:700}
+.crumb{color:var(--muted);margin-bottom:36px}.crumb .p{color:var(--green)}
+.crumb a,footer a,.nav a{color:var(--green);text-decoration:none}.crumb a:hover,footer a:hover,.nav a:hover{text-decoration:underline}
+h1{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;line-height:1.3;color:#eef6e6;margin:0 0 14px;font-weight:700}
+h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:21px;line-height:1.4;color:var(--amber);margin:44px 0 14px}
+h2::before{content:'## ';color:var(--green)}
+.meta{color:var(--muted);margin-bottom:30px}.meta .tag{color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:3px}
+p{margin:0 0 22px}a{color:var(--green)}
+figure{margin:30px 0}figure img{width:100%;height:auto;max-height:900px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.caption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);text-align:center}
+ul{margin:0 0 22px;padding-left:26px}li{margin-bottom:12px}ul.plain{list-style:none;padding-left:4px}
+.note{border-left:3px solid var(--amber);padding:4px 0 4px 16px;color:var(--muted);font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:52px;padding-top:20px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;color:var(--muted);line-height:2}
+.card{display:block;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:20px 22px;margin:0 0 16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--green)}
+.card h2{margin:6px 0 8px;color:#eef6e6;font-size:20px}.card h2::before{content:''}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.card .meta{margin:0}
+.lede{color:var(--muted);font-size:19px}
+@media(max-width:560px){h1{font-size:26px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="home" href="/">~/yuch</a><a href="/legal-infra/">legal-infra/</a><a href="/alice/">alice/</a><a href="/podcasts/">podcasts/</a><a href="/local-ai/">local-ai/</a><a href="/writing/">writing/</a><a href="/river/">river/</a><a href="/about/">about/</a></nav>
+<div class="crumb"><span class="p">$</span> cd <a href="../">~/yuch</a>/local-ai</div>
+<h1>Local AI</h1>
+<p class="lede">A six-part series on running serious AI on hardware you own — language models, serving, images, video, audio, and finally a complete AI music video studio. No cloud required; plenty of debugging included.</p>
+<p>Start at Part 1 and read in order, or jump to the modality you care about. Each part stands alone, but the stack builds: the brain first, then eyes, motion, voice, and the studio that ties them together.</p>
+<a class="card" href="../writing/local-ai-part-1-intro-to-llms/"><div class="meta">Part 1 of 6 · <time datetime="2026-06-16">16 Jun 2026</time> · 1,373 words</div><h2>Local AI (Part 1) - Intro to LLMs</h2><p>Alice hallucinates D&amp;D lore from under the desk: parameters, quantization, prefill vs decode, the KV cache, and the unified-memory illusion.</p></a><a class="card" href="../writing/local-ai-part-2-serving-llms/"><div class="meta">Part 2 of 6 · <time datetime="2026-06-17">17 Jun 2026</time> · 2,405 words</div><h2>Local AI (Part 2) - Serving LLMs</h2><p>Serving local LLMs for agent swarms — tool-call parsers, MCP, Ollama vs llama.cpp vs SGLang vs vLLM, and why KV-cache utilisation is a badge of honour.</p></a><a class="card" href="../writing/local-ai-part-3-image-generation/"><div class="meta">Part 3 of 6 · <time datetime="2026-06-22">22 Jun 2026</time> · 1,150 words</div><h2>Local AI (Part 3) - Image Generation</h2><p>Diffusion as sculpting, text encoders and VAEs, Qwen Image Edit, and killing ComfyUI friction with an agentic WhatsApp setup.</p></a><a class="card" href="../writing/local-ai-part-4-video-generation/"><div class="meta">Part 4 of 6 · <time datetime="2026-06-25">25 Jun 2026</time> · 1,650 words</div><h2>Local AI (Part 4) - Video generation</h2><p>Why coherent local video is hard, how Veo, Seedance and LTX-2 keep sight and sound in sync, and stopping characters shapeshifting between scenes.</p></a><a class="card" href="../writing/local-ai-part-5-audio-generation/"><div class="meta">Part 5 of 6 · <time datetime="2026-07-02">2 Jul 2026</time> · 1,579 words</div><h2>Local AI (Part 5) - Audio generation</h2><p>The local audio stack — ASR, TTS and VAD — behind a conversational avatar, and why guaranteed privacy matters for legal work.</p></a><a class="card" href="../writing/local-ai-part-6-music-video-studio/"><div class="meta">Part 6 of 6 · <time datetime="2026-07-25">25 Jul 2026</time> · 1,388 words</div><h2>Local AI – Part 6: Building an AI Music Video Studio</h2><p>Combining local language, image, video and audio models into a complete music-video studio — and learning judgment by debugging it.</p></a>
+<p class="meta"><a href="../writing/">← all writing</a></p>
+<footer>
+<a href="../">← home</a> · <a href="https://github.com/yuch85">github.com/yuch85</a> · <a href="https://x.com/Alices_Human">@Alices_Human</a><br>
+YC / yuch85 — eclectic builder.
+</footer>
+</div>
+</body>
+</html>
