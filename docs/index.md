@@ -86,35 +86,6 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:8px}
 </div>
 <div id="nomatch">grep: no matches. try fewer letters.</div>
 
-<p class="dim" style="font-size:14px;margin-top:14px">also in here: </p>
-
-<h2>legal-infra/ — the short version</h2>
-<p>The core of this site is open infrastructure for legal technology — a “Linux for legaltech”: a shared, community-driven foundation so legal AI stays transparent, extensible and accessible, especially to small and mid-sized firms without expensive proprietary tools. Written 11 December 2025; that conviction still stands. Full text and every project: <a href="/legal-infra/">legal-infra/</a>.</p>
-<h3>Redlines that stay in Word</h3>
-<ul class="projects">
-<li><a href="https://github.com/yuch85/superdoc-redlines"><strong>superdoc-redlines</strong></a> — tracked changes and comments in DOCX, built for AI agents.</li>
-<li><a href="https://github.com/yuch85/office-word-diff"><strong>office-word-diff</strong></a> — word-level diffs into Word as granular tracked changes. Apache 2.0, experimental.</li>
-<li><strong>Word AI Redliner</strong> (<a href="https://yuch85.github.io/word-ai-redliner/">architecture</a>, <a href="https://github.com/yuch85/word-ai-redliner">repo</a>) — Word add-in, LLM edits as native tracked changes, Ollama or vLLM backends.</li>
-<li><strong>Contract Playbook AI</strong> (<a href="ContractAI.md">details</a>, <a href="https://github.com/yuch85/contract-playbook-ai">repo</a>) — playbook generation and contract review with true .docx Track Changes. The first project on this site.</li>
-</ul>
-<h3>Sources an AI can check</h3>
-<ul class="projects">
-<li><a href="https://github.com/yuch85/sgcite"><strong>sgcite</strong></a> — checks Singapore case citations against eLitigation; flags hallucinated authorities.</li>
-<li><strong>sg-hansard-gateway</strong> (<a href="https://yuch85.github.io/sg-hansard-gateway/">project page</a>, <a href="https://github.com/yuch85/sg-hansard-gateway">repo</a>) — plain-HTTP access to Singapore Parliamentary Hansard, SHA-256 provenance footer on each transcript.</li>
-<li><a href="https://github.com/yuch85/text-provenance"><strong>text-provenance</strong></a> — finds which source sentence a piece of text most likely came from.</li>
-</ul>
-<h3>Learning to use and test legal AI</h3>
-<ul class="projects">
-<li><strong>Statistics for Legal Evals</strong> (<a href="https://yuch85.github.io/stats-for-legal-evals/">course</a>, <a href="https://github.com/yuch85/stats-for-legal-evals">repo</a>) — 19-episode podcast on evaluating legal AI with statistics.</li>
-<li><strong>Security for Legal SaaS</strong> (<a href="https://yuch85.github.io/security-for-legal-saas/">series</a>, <a href="https://github.com/yuch85/security-for-legal-saas">repo</a>) — podcast series on security for legal software.</li>
-<li><strong>AI for Lawyers</strong> (<a href="https://yuch85.github.io/ai-for-lawyers/">materials</a>, <a href="https://github.com/yuch85/ai-for-lawyers">repo</a>) — get up to speed on AI and legal tech.</li>
-</ul>
-<h3>Agents making media, and testing models</h3>
-<ul class="projects">
-<li><a href="https://github.com/yuch85/alice-music-video"><strong>alice-music-video</strong></a> — AI-native pipeline for narrative music videos with open-source models.</li>
-<li><a href="https://github.com/yuch85/claude-recall-bench"><strong>claude-recall-bench</strong></a> — tests Claude's verbatim reproduction fidelity across context window sizes.</li>
-</ul>
-
 <script>
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('#cards .card')),nm=document.getElementById('nomatch');
 q.addEventListener('input',function(){var s=q.value.trim().toLowerCase(),shown=0;
